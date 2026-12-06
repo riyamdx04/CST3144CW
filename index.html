@@ -32,7 +32,7 @@
                 <!-- dropdown for different sorts -->
                 <div class="dropdown">
                     <select v-model="SortingKey" @change="SortingBy">
-                        <option value="SubjectName">SubjectName</option>
+                        <option value="SubjectName">Subject Name</option>
                         <option value="Location">Location</option>
                         <option value="Price">Prices</option>
                         <option value="AvailableSeats">Seats Available</option>
@@ -221,7 +221,7 @@
                 selectedTeacher: null,
                 
                 //creating specific features to display when sorting is applied
-                SortingKey:'',
+                SortingKey:'SubjectName',
 
                 //creating a default sorting direction before sorting is applied
                 sortingDirection: 'ASC',
