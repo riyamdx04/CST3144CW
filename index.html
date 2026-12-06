@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tutoring Service</title>
     <link rel="stylesheet" href="css/style1.css">
-    <link rel="icon" type="image/svg+xml" href="././images/book-open-reader-solid.svg">
+    <link rel="icon" type="image/svg+xml" href="././favicon/">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
@@ -49,7 +49,7 @@
             <ul>
                 <li v-for="Tuitionclass in Tuitionclasses" :key="Tuitionclass._id">
                     <div class="contents">
-                        <img v-bind:src="Tuitionclass.image">
+                        <img v-bind:src="imageURL(Tuitionclass.image)">
                         <p v-text="Tuitionclass.SubjectName"></p>
                         <div id="TuitionDetails">
                             <p>Location: {{Tuitionclass.Location}}</p>
@@ -94,7 +94,8 @@
                     <ul>
                         <li v-for="Tuitionclass in teacherLessons" :key="Tuitionclass._id">
                             <div class="contents">
-                                <img v-bind:src="Tuitionclass.image">
+                                <!-- loading the static file -->
+                                <img v-bind:src="imageURL(Tuitionclass.image)">
                                 <p v-text="Tuitionclass.SubjectName"></p>
                                 <div id="TuitionDetails">
                                     <p>Location: {{Tuitionclass.Location}}</p>
@@ -283,6 +284,12 @@
             AddToCart(Tuitionclass){
                         this.cart.push(Tuitionclass.id);
                         Tuitionclass.AvailableSeats--;
+            },
+            //function to load safely the static files from server
+            imageURL(path){
+                if(!path) return '';
+                const file = String(path).split('/').pop();
+                return `${API}/images/${file}`;
             },
             //function for checkout button to go to checkout or return to main page
             async goCheckOut(){
