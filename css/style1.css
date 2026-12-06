@@ -2,7 +2,6 @@ body{
     text-align: center;
     margin: 0;
     min-height: 100vh;
-    /* background-image: linear-gradient(to bottom, rgb(241, 235, 224), rgb(208, 193, 233)); */
     background: linear-gradient(rgb(241, 235, 224), rgb(208, 193, 233));
     
 }
@@ -13,16 +12,17 @@ body{
 ul{
     list-style: none;
     display:grid;
-    align-items: center;
-    justify-content: space-evenly;
-    grid-template-columns: repeat(3,1fr);
+    justify-items: center;
+    grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
     margin:0;
+    padding: 0;
     gap:16px
 }
 li{
     padding-top: 15px;
     padding-bottom: 15px;
-    width: 400px;
+    width:100%;
+    max-width: 400px;
     border-radius: 20px;
     background-color: rgb(230, 241, 247);
 }
@@ -34,17 +34,22 @@ li button{
     background-color: rgb(255, 255, 255);
     box-shadow: 14px 8px 10px 0px rgba(0, 0, 0, 0.2);
 }
-
+li img{
+    max-width: 100%;
+    height: auto;
+}
 li button:hover{
-    box-shadow: 4px 4px 10px 0px rgba(0, 0, 0, 12);
+    box-shadow: 4px 4px 10px 0px rgba(0, 0, 0, 0.2);
 }
 
 #navbar{
     align-items: center;
     display:flex;
+    flex-wrap: wrap;
     background-color:rgb(204, 237, 255);
-    justify-content: space-evenly;
-    padding-bottom: 10px;
+    justify-content:center;
+    gap: 12px 24px;
+    padding: 12px 20px;
     margin-bottom: 15px;
 }
  input{
@@ -71,11 +76,10 @@ input[type="radio"]{
 
 #navbar button:hover{
     cursor: pointer;
-    box-shadow: 4px 4px 10px 0px rgba(0, 0, 0, 12);
+    box-shadow: 4px 4px 10px 0px rgba(0, 0, 0, 0.2);
 }
 
 #shoppingCart {
-    width: 60px;
     height: 30px;
     margin-left: 20px;
 }
@@ -99,7 +103,7 @@ th{
     background-color: rgb(255, 255, 255);
 }
 #checkout button:hover{
-    box-shadow: 4px 4px 10px 0px rgba(0, 0, 0, 12);
+    box-shadow: 4px 4px 10px 0px rgba(0, 0, 0, 0.2);
 }
 
 /* confirm booking section */
@@ -112,6 +116,8 @@ th{
     background: rgb(0,0,0,0.6);
     display:flex;
     z-index: 1000;
+    justify-content: center;
+    align-items: center;
 }
 
 .popupbox{
@@ -119,6 +125,7 @@ th{
     padding: 20px 30px;
     border-radius: 8px;
     max-width: 400px;
+    max-height: 90vh;
     width: 90%;
     overflow-y: auto;
 }
